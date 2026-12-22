@@ -1,0 +1,32 @@
+@import "tailwindcss";
+@import "./ui.css";
+
+/* Genel */
+body { background: var(--bg); color: var(--text); font-family: var(--font-geist-sans), sans-serif; line-height: 1.5; }
+h1, h2, h3 { font-weight: 700; line-height: 1.25; letter-spacing: -0.015em; text-wrap: balance; }
+code { font-family: var(--font-geist-mono), monospace; font-size: 13px; overflow-wrap: anywhere; }
+input, textarea { caret-color: var(--green); }
+::selection { background: var(--green); color: #fff; }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+time { font-variant-numeric: tabular-nums; }
+
+textarea.input { min-height: 112px; padding: 10px 12px; resize: vertical; }
+.link { color: var(--green); font-size: 14px; font-weight: 600; text-underline-offset: 3px; }
+.link:hover { text-decoration: underline; }
+
+/* 60'a 40: solda liste, sağda form */
+.split { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; gap: 20px; }
+.halves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 20px; }
+
+/* Kullanıcının yazdığı metin: satırları korur, taşmaz */
+.prose { margin-top: 4px; font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.row > form { flex-basis: 100%; }
+fieldset { min-width: 0; }
+.pager { display: flex; justify-content: space-between; margin-top: 20px; }
+
+@media (max-width: 1080px) {
+  .split, .halves { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
