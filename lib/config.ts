@@ -20,6 +20,11 @@ export function apiUrl() {
   return address(process.env.API_URL) ?? (isDemoMode() ? "http://localhost:3001" : undefined);
 }
 
+/** Sitenin ziyaretçiye açık adresi: gate. */
+export function gateUrl() {
+  return address(process.env.GATE_URL);
+}
+
 /** auth'taki "Hesap ve güvenlik" sayfası. */
 export function accountUrl() {
   const url = address(process.env.AUTH_URL);

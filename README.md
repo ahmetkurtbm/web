@@ -22,7 +22,7 @@ Notlar ve duyurular örnektir; kendi projende yerlerine kendi konunu koyarsın.
 
 ## Nasıl çalışır
 
-- **Kimlik:** Gate her isteğe 60 saniyelik imzalı kimlik ekler. `proxy.ts` ve sayfalar imzayı ayrı ayrı doğrular. Sitenin kendi `vercel.app` adresinden gelen 403 alır.
+- **Kimlik:** Gate her isteğe 60 saniyelik imzalı kimlik ekler. `proxy.ts` ve sayfalar imzayı ayrı ayrı doğrular. Sitenin kendi `vercel.app` adresine gelen ziyaretçi aynı sayfayla gate'e yönlendirilir.
 - **Okuma:** Sayfa açılırken web'in sunucusu api'yi doğrudan çağırır (`lib/api.ts`).
 - **Kaydetme ve silme:** Tarayıcı `/api/...` adresine gönderir, istek gate'ten geçer (`lib/send.ts`).
 
@@ -47,6 +47,7 @@ Ayar olmadan demo yöneticiyle açılır. `api` projesinin de demo hâlinde `htt
 | --- | --- |
 | `SIGNING_SECRET` | `gate` ve `api` ile aynı değer, en az 32 karakter |
 | `API_URL` | `api` projesinin adresi |
+| `GATE_URL` | `gate` projesinin adresi; siteye doğrudan gelen buraya yönlendirilir (isteğe bağlı, boşsa 403 alır) |
 | `AUTH_URL` | `auth` projesinin adresi; menüdeki "Hesabım" bağlantısı (isteğe bağlı) |
 
 Site yayınlandıktan sonra adresi `gate` projesine `WEB_URL` olarak eklenir. Canlıda zorunlu bir ayar eksikse site 503 döner.

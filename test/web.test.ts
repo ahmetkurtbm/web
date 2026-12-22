@@ -29,6 +29,17 @@ describe("gate imzası", () => {
     expect((await visit(await sign(ayse))).status).toBe(200);
   });
 
+  it("kendi adresine geleni aynı sayfayla gate'e yollar", async () => {
+    vi.stubEnv("GATE_URL", "https://gate.test/");
+    const open = (path: string, init?: { method?: string; headers?: Record<string, string> }) => proxy(new NextRequest(`https://web.test${path}`, init));
+    expect((await open("/notes?before=3")).headers.get("location")).toBe("https://gate.test/notes?before=3");
+    expect(new URL((await open("//baska.test/x")).headers.get("location")!).host).toBe("gate.test");
+    expect((await open("/", { method: "POST" })).status).toBe(403);
+    // Anahtarlar farklıysa gate ile web arasında döngü oluşmaz.
+    expect((await open("/", { headers: { "x-gate-identity": "bozuk" } })).status).toBe(403);
+    expect((await open("/", { headers: { "x-gate-identity": await sign(ayse) } })).status).toBe(200);
+  });
+
   it("yalnızca tasarım dosyaları ve /health imzasız açılır", () => {
     const matcher = new RegExp(`^${config.matcher}$`);
     for (const path of ["/_next/static/a.js", "/robots.txt", "/favicon.ico", "/health"]) expect(matcher.test(path), path).toBe(false);
