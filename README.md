@@ -49,6 +49,7 @@ Ayar olmadan demo yöneticiyle açılır. `api` projesinin de demo hâlinde `htt
 | `API_URL` | `api` projesinin adresi |
 | `GATE_URL` | `gate` projesinin adresi; siteye doğrudan gelen buraya yönlendirilir (isteğe bağlı, boşsa 403 alır) |
 | `AUTH_URL` | `auth` projesinin adresi; menüdeki "Hesabım" bağlantısı (isteğe bağlı) |
+| `OTEL_EXPORTER_OTLP_ENDPOINT`, `OTEL_EXPORTER_OTLP_HEADERS` | İstek ölçümlerini Grafana'ya gönderir; `monitor` oradan okur (isteğe bağlı, `auth` ile aynı değerler) |
 
 Site yayınlandıktan sonra adresi `gate` projesine `WEB_URL` olarak eklenir. Canlıda zorunlu bir ayar eksikse site 503 döner.
 
